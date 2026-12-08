@@ -35,7 +35,7 @@ Next.js App Router Course Starter template.
 - **Database:** Vercel Postgres (`@vercel/postgres`).
 - **Seeded Schema:**
   - `users`: `id` (UUID), `name` (VARCHAR), `email` (TEXT, unique), `password` (TEXT, bcrypt hashed).
-  - `customers`: `id` (UUID), `name` (VARCHAR), `email` (TEXT), `image_url` (TEXT).
+  - `customers`: `id` (UUID), `name` (VARCHAR), `email` (TEXT), `image_url` (VARCHAR).
   - `invoices`: `customer_id` (UUID), `amount` (INT), `status` ('pending'|'paid'), `date` (DATE).
   - `revenue`: `month` (VARCHAR), `revenue` (INT).
 
