@@ -19,20 +19,23 @@ When told to execute a plan file from `.opencode/plans/`, follow these rules exa
 ## Repository Context
 
 ### Project Overview
+
 Next.js App Router Course Starter template.
 
 ### Key Commands
+
 - `npm run dev`: Start development server.
 - `npm run build`: Production build.
 - `npm run start`: Production server.
 - `npm run lint`: Linting.
 - `npm run prettier`: Format code.
-- `npm run seed`: Seed database using `@vercel/postgres`.
+- `npm run seed`: Seed database using `@neondatabase/serverless`.
 
 ### Data Seeding
+
 - **Command:** `npm run seed`
 - **Mechanism:** `node -r dotenv/config ./scripts/seed.js`
-- **Database:** Vercel Postgres (`@vercel/postgres`).
+- **Database:** Neon Postgres (`@neondatabase/serverless`).
 - **Seeded Schema:**
   - `users`: `id` (UUID), `name` (VARCHAR), `email` (TEXT, unique), `password` (TEXT, bcrypt hashed).
   - `customers`: `id` (UUID), `name` (VARCHAR), `email` (VARCHAR), `image_url` (VARCHAR).
@@ -40,15 +43,17 @@ Next.js App Router Course Starter template.
   - `revenue`: `month` (VARCHAR), `revenue` (INT).
 
 ### Critical Files
+
 - `app/lib/placeholder-data.js`: Source data for seeding.
 - `scripts/seed.js`: Database seeding logic.
 - `auth.ts` / `auth.config.ts`: NextAuth configuration.
-- `middleware.ts`: Next.js middleware for routing/auth.
+- `proxy.ts`: Next.js proxy (formerly middleware) for routing/auth.
 - `package.json`: Contains project dependencies and scripts.
 
 ### Tech Stack
+
 - **Framework:** Next.js (App Router).
 - **Auth:** NextAuth.
-- **Database:** Vercel Postgres.
+- **Database:** Neon Postgres.
 - **Styling:** Tailwind CSS, PostCSS.
-- **Runtime:** Node.js (>= 18.17.0).
+- **Runtime:** Node.js (>= 22.0.0).
