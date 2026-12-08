@@ -15,3 +15,40 @@ When told to execute a plan file from `.opencode/plans/`, follow these rules exa
    - **Circuit breaker:** If it still fails, stop immediately and do not start the next step. Under the failed step in the plan file, add `**BLOCKED:** <one-line summary>`, followed by at most 20 lines of command output. Then ask the user for help.
    - **Resume:** When the user says to continue, retry the first `## [ ] Step` from rule 1, including a blocked step.
 7. **Completion:** When no `## [ ] Step` heading remains, reply "Plan complete", list the completed work in at most 3 bullet points, and stop.
+
+## Repository Context
+
+### Project Overview
+Next.js App Router Course Starter template.
+
+### Key Commands
+- `npm run dev`: Start development server.
+- `npm run build`: Production build.
+- `npm run start`: Production server.
+- `npm run lint`: Linting.
+- `npm run prettier`: Format code.
+- `npm run seed`: Seed database using `@vercel/postgres`.
+
+### Data Seeding
+- **Command:** `npm run seed`
+- **Mechanism:** `node -r dotenv/config ./scripts/seed.js`
+- **Database:** Vercel Postgres (`@vercel/postgres`).
+- **Seeded Schema:**
+  - `users`: `id` (UUID), `name` (VARCHAR), `email` (TEXT, unique), `password` (TEXT, bcrypt hashed).
+  - `customers`: `id` (UUID), `name` (VARCHAR), `email` (TEXT), `image_url` (TEXT).
+  - `invoices`: `customer_id` (UUID), `amount` (INT), `status` ('pending'|'paid'), `date` (DATE).
+  - `revenue`: `month` (VARCHAR), `revenue` (INT).
+
+### Critical Files
+- `app/lib/placeholder-data.js`: Source data for seeding.
+- `scripts/seed.js`: Database seeding logic.
+- `auth.ts` / `auth.config.ts`: NextAuth configuration.
+- `middleware.ts`: Next.js middleware for routing/auth.
+- `package.json`: Contains project dependencies and scripts.
+
+### Tech Stack
+- **Framework:** Next.js (App Router).
+- **Auth:** NextAuth.
+- **Database:** Vercel Postgres.
+- **Styling:** Tailwind CSS, PostCSS.
+- **Runtime:** Node.js (>= 18.17.0).
