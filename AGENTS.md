@@ -34,7 +34,7 @@ Next.js App Router Course Starter template.
 ### Data Seeding
 
 - **Command:** `npm run seed`
-- **Mechanism:** `node -r dotenv/config ./scripts/seed.js`
+- **Mechanism:** `node -r dotenv/config ./scripts/seed.ts`
 - **Database:** Neon Postgres (`@neondatabase/serverless`).
 - **Seeded Schema:**
   - `users`: `id` (UUID), `name` (VARCHAR), `email` (TEXT, unique), `password` (TEXT, bcrypt hashed).
@@ -44,8 +44,8 @@ Next.js App Router Course Starter template.
 
 ### Critical Files
 
-- `app/lib/placeholder-data.js`: Source data for seeding.
-- `scripts/seed.js`: Database seeding logic.
+- `app/lib/placeholder-data.ts`: Source data for seeding.
+- `scripts/seed.ts`: Database seeding logic.
 - `auth.ts` / `auth.config.ts`: NextAuth configuration.
 - `proxy.ts`: Next.js proxy (formerly middleware) for routing/auth.
 - `package.json`: Contains project dependencies and scripts.
@@ -56,4 +56,4 @@ Next.js App Router Course Starter template.
 - **Auth:** NextAuth.
 - **Database:** Neon Postgres.
 - **Styling:** Tailwind CSS, PostCSS.
-- **Runtime:** Node.js (>= 22.0.0).
+- **Runtime:** Node.js (>= 22.18.0).

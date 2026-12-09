@@ -52,6 +52,6 @@ The app needs a Neon Postgres database (`POSTGRES_URL`) and `AUTH_SECRET` for ne
 ## Conventions and pitfalls
 
 - Money is stored as integer cents. Actions multiply form input by 100, `formatCurrency` and `fetchInvoiceById` divide by 100. The multiplication is not rounded, so some decimal amounts can produce a non-integer value that the `INT` column rejects.
-- `scripts/seed.js` is not idempotent for invoices: they are inserted without an `id`, so every run adds duplicates.
+- `scripts/seed.ts` is not idempotent for invoices: they are inserted without an `id`, so every run adds duplicates.
 - `app/dashboard/customers/page.tsx` is still a placeholder, although `fetchFilteredCustomers` and `app/ui/customers/table.tsx` already exist.
 - Import with the `@/` alias, which maps to the repository root.

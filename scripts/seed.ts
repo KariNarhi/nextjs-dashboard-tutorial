@@ -1,13 +1,15 @@
-const { neon } = require('@neondatabase/serverless');
-const {
+import { neon, type NeonQueryFunction } from '@neondatabase/serverless';
+import bcrypt from 'bcrypt';
+import {
   invoices,
   customers,
   revenue,
   users,
-} = require('../app/lib/placeholder-data.js');
-const bcrypt = require('bcrypt');
+} from '../app/lib/placeholder-data.ts';
 
-async function seedUsers(sql) {
+type Sql = NeonQueryFunction<false, false>;
+
+async function seedUsers(sql: Sql) {
   try {
     await sql`CREATE EXTENSION IF NOT EXISTS "uuid-ossp"`;
     // Create the "users" table if it doesn't exist
@@ -46,7 +48,7 @@ async function seedUsers(sql) {
   }
 }
 
-async function seedInvoices(sql) {
+async function seedInvoices(sql: Sql) {
   try {
     await sql`CREATE EXTENSION IF NOT EXISTS "uuid-ossp"`;
 
@@ -86,7 +88,7 @@ async function seedInvoices(sql) {
   }
 }
 
-async function seedCustomers(sql) {
+async function seedCustomers(sql: Sql) {
   try {
     await sql`CREATE EXTENSION IF NOT EXISTS "uuid-ossp"`;
 
@@ -125,7 +127,7 @@ async function seedCustomers(sql) {
   }
 }
 
-async function seedRevenue(sql) {
+async function seedRevenue(sql: Sql) {
   try {
     // Create the "revenue" table if it doesn't exist
     const createTable = await sql`
@@ -161,7 +163,7 @@ async function seedRevenue(sql) {
 }
 
 async function main() {
-  const sql = neon(process.env.POSTGRES_URL);
+  const sql = neon(process.env.POSTGRES_URL!);
 
   await seedUsers(sql);
   await seedCustomers(sql);

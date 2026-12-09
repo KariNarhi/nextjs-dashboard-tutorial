@@ -6,7 +6,7 @@
     "lint": "eslint .",
     "prettier": "prettier --write --ignore-unknown .",
     "prettier:check": "prettier --check --ignore-unknown .",
-    "seed": "node -r dotenv/config ./scripts/seed.js",
+    "seed": "node -r dotenv/config ./scripts/seed.ts",
     "start": "next start"
   },
   "dependencies": {
@@ -40,6 +40,6 @@
     "prettier-plugin-tailwindcss": "0.8.1"
   },
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=22.18.0"
   }
 }
