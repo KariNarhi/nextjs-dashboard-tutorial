@@ -196,6 +196,17 @@ export async function fetchCustomers() {
   }
 }
 
+export async function fetchCustomerCount() {
+  await connection();
+  try {
+    const data = await sql`SELECT COUNT(*) FROM customers`;
+    return Number(data[0].count);
+  } catch (error) {
+    console.error('Database Error:', error);
+    throw new Error('Failed to fetch customer count.');
+  }
+}
+
 export async function fetchFilteredCustomers(query: string) {
   await connection();
   try {
