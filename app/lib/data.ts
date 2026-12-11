@@ -196,6 +196,17 @@ export async function fetchCustomers() {
   }
 }
 
+export async function fetchInvoiceCount() {
+  await connection();
+  try {
+    const data = await sql`SELECT COUNT(*) FROM invoices`;
+    return Number(data[0].count);
+  } catch (error) {
+    console.error('Database Error:', error);
+    throw new Error('Failed to fetch invoice count.');
+  }
+}
+
 export async function fetchCustomerCount() {
   await connection();
   try {
