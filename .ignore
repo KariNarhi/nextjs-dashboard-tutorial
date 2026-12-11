@@ -1,0 +1,3 @@
+# plans/ is gitignored, but keep it visible to search tools and AI assistants
+!/plans/
+!/plans/*.md

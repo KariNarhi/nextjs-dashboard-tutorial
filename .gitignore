@@ -35,5 +35,5 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# opencode plan files (temporary, rewritten during execution)
-/.opencode/plans/
+# plan files (temporary, rewritten during execution)
+/plans/
