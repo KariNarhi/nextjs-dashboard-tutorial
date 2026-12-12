@@ -9,6 +9,12 @@ export const users: User[] = [
     email: 'user@nextmail.com',
     password: '123456',
   },
+  {
+    id: '6f1b2c3e-8d4a-4f5b-9a2c-7e1d0b3a5c91',
+    name: 'Second User',
+    email: 'second@nextmail.com',
+    password: '123456',
+  },
 ];
 
 export const customers: Customer[] = [
