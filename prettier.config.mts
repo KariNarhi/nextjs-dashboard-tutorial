@@ -1,4 +1,6 @@
-module.exports = {
+import type { Config } from 'prettier';
+
+const config: Config = {
   endOfLine: 'lf',
   tabWidth: 2,
   printWidth: 80,
@@ -7,3 +9,5 @@ module.exports = {
   plugins: ['prettier-plugin-packagejson', 'prettier-plugin-tailwindcss'],
   tailwindStylesheet: './app/ui/global.css',
 };
+
+export default config;
