@@ -20,7 +20,7 @@ No test framework or test script.
 
 ## Environment
 
-Needs `POSTGRES_URL` (Neon Postgres) and `AUTH_SECRET` (next-auth). `npm run seed` loads `dotenv/config`, which reads `.env` only, not `.env.local`.
+Needs `POSTGRES_URL` (Neon Postgres) and `AUTH_SECRET` (next-auth). `npm run seed` runs through `dotenvx run`, which reads `.env` only, not `.env.local`.
 
 ## Architecture
 
