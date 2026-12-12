@@ -11,8 +11,8 @@ Applies when told to execute a plan file in `plans/*.md`. Follow these rules exa
 5. **Fix steps.** A reviewer may add steps titled `Fix step K: ...` at the end of the plan. Each has a `**Fix Note:**` line that says what is wrong and what is correct. Read it first, then run the step like any other step. Never reopen or edit step K or any other `[x]` step.
 6. **Verification.** After the edit or command, run the step's Verification Command exactly. Compare the result with its Expected Result.
 7. **State tracking and loop.**
-   - **Pass:** In the plan file, replace `## [ ] Step N:` with `## [x] Step N:`. Delete any `**BLOCKED:**` note under that step. Continue with the next `## [ ] Step`.
+   - **Pass:** Do this before anything else: in the plan file, replace `## [ ] Step N:` with `## [x] Step N:`. Delete any `**BLOCKED:**` note under that step. A step is not done until its heading shows `[x]`. Continue with the next `## [ ] Step`.
    - **Fail:** Fix only the Target File and run the Verification Command again, at most 2 times.
    - **Circuit breaker:** If it still fails, stop immediately and do not start the next step. Under the failed step in the plan file, add `**BLOCKED:** <one-line summary>`, followed by at most 20 lines of command output. Then ask the user for help.
    - **Resume:** When the user says to continue, retry the first `## [ ] Step` from rule 1, including a blocked step.
-8. **Completion.** When no `## [ ] Step` heading remains, reply "Plan complete", list the completed work in at most 3 bullet points, and stop. Do not delete the plan file: the reviewer does that.
+8. **Completion.** Before replying, check that every finished step heading shows `[x]`, and mark any you missed. When no `## [ ] Step` heading remains, reply "Plan complete", list the completed work in at most 3 bullet points, and stop. Do not delete the plan file: the reviewer does that.
